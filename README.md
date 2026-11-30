@@ -101,7 +101,7 @@ node scripts/with-pg.mjs -- node dist/migration-rehearsal.mjs examples/shop/rehe
 
 Релизы (`v*`) собираются в CI после тестов на PostgreSQL 17, содержат контрольные суммы и подтверждение происхождения: `gh attestation verify migration-rehearsal-v0.1.0.tar.gz --repo Oleg4311/migration-rehearsal`.
 
-Лицензия: MIT. Сделано с помощью Claude.
+Лицензия: MIT.
 
 ---
 
@@ -115,4 +115,4 @@ On a 300k-row table: `ADD COLUMN … DEFAULT gen_random_uuid()` held ACCESS EXCL
 node migration-rehearsal.mjs examples/shop/rehearsal.json --url postgres://postgres:pw@localhost:5432/postgres --sizes 10000,300000 --long-reader --fail-on danger
 ```
 
-Use a **disposable** server only (it creates and drops `rehearsal_*` databases; non-local hosts need `--allow-remote`). Needs PostgreSQL 13+ and Node.js 22+. 24 tests on real PostgreSQL (14/16/17 in CI), mutation-checked, release artifacts carry SHA-256 sums and build provenance. Honest limits: synthetic data and workload — it shows the mechanism and its scaling, not your production timings. MIT licensed. Built with Claude.
+Use a **disposable** server only (it creates and drops `rehearsal_*` databases; non-local hosts need `--allow-remote`). Needs PostgreSQL 13+ and Node.js 22+. 24 tests on real PostgreSQL (14/16/17 in CI), mutation-checked, release artifacts carry SHA-256 sums and build provenance. Honest limits: synthetic data and workload — it shows the mechanism and its scaling, not your production timings. MIT licensed.
